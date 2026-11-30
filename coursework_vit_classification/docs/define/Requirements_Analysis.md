@@ -1,7 +1,7 @@
 # Define — Định nghĩa đồ án
 
-Cập nhật28/11/2026: A/B/C hoàn tất pilot/final; B/C do các thành viên khác train và bàn giao. D chưa tích hợp.
-Chưa có đánh giá test cuối chung; test nguồn C có giới hạn protocol, xem [kết quả hiện tại](../Experiment_Results.md).
+Cập nhật28/11/2026: A/B/C hoàn tất pilot/final; B/C do các thành viên khác train và bàn giao. D không hoàn thành vì thời gian; chốt3 exp.
+Đã có đánh giá test cuối A/B/C; test nguồn C có giới hạn protocol, xem [kết quả hiện tại](../Experiment_Results.md).
 Giảng viên đã xác nhận hướng ViT/CIFAR-100, không kết hợp Anti Face Deepfake.
 Thiết kế: [Implementation_Plan.md](../design/Implementation_Plan.md). Trạng thái: [progress](../progress.md).
 
@@ -108,5 +108,5 @@ Mục tiêu accuracy kỳ vọng chỉ ghi sau pilot có căn cứ, không lấy
 Đáp ứng phần đề tài ViT classification, dataset được cho phép, baseline, demo và phân tích giới hạn.
 Không coi phần mở rộng cùng số tham số hoặc attention là đã hoàn thành.
 Đã xác nhận phạm vi; A/B/C giữ split và công bố ảnh trùng; [kết quả/provenance](../Experiment_Results.md).
-PDF ViT gồm10 nội dung; HTML đã có khung, còn10–20 ảnh demo, Top-5/che vùng và≥3 phân tích; xem [Presentation](../design/Presentation.md).
+PDF ViT gồm10 nội dung; HTML đã có khung, đã có20 ảnh demo, Top-5/che vùng và3 phân tích; xem [Presentation](../design/Presentation.md).
 Nguồn dữ liệu: [CIFAR chính thức](https://www.cs.toronto.edu/~kriz/cifar.html).

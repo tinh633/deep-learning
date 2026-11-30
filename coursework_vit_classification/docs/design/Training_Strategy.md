@@ -1,4 +1,5 @@
 # Chiến lược huấn luyện và tuning hyperparameter
+Chốt28/11: A/B/C đã test chung; D không hoàn thành vì thời gian. [Báo cáo cuối](../Final_Report.md).
 
 Cập nhật28/11/2026: A/B/C đủ smoke/pilot/final; B/C do các thành viên khác train và bàn giao. D chưa tích hợp.
 Phạm vi ViT/CIFAR-100 đã được giảng viên xác nhận.

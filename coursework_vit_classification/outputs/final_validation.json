@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "scope": "Final A/B/C test and report; D not completed due time",
+  "test_images_per_model": 10000,
+  "prediction_rows_verified": 30000,
+  "slides": 23,
+  "numeric_png_figures": 9,
+  "labeled_demo_images": 30,
+  "occlusion_cases": 3,
+  "occlusion_variants_per_case": 4,
+  "browser_checks": "Edge1600px/390px, metrics, figures, image loads,100-class filtering, keyboard/deck,file/HTTP and PDF export; no JS errors",
+  "notebook": "All default code cells executed against saved artifacts; REBUILD_DEMO=False; no train/test; outputs remain empty in saved notebook",
+  "static_checks": "Source AST, doc links and Markdown<=150 lines passed",
+  "limitations": "One seed,12 cross-split duplicate groups, earlier source C test exposure; no D final",
+  "fresh_demo_images": 10,
+  "fresh_demo_ids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "fresh_demo_browser_checks": "passed: images/labels/Top-5 A/B/C,old/new selector,desktop/mobile,file/PDF; no JS errors"
+}

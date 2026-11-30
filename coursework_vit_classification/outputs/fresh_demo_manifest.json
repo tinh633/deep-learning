@@ -1,0 +1,83 @@
+{
+  "ids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "source": "official CIFAR-100 test",
+  "scope": "New to presentation demo, already evaluated in the official10000-image test; no new test metrics or checkpoint selection.",
+  "predictions_sources": {
+    "A": "outputs/runs/lan_14/evaluation/test_best_1/metrics.json",
+    "B": "outputs/runs/lan_23/evaluation/test_best_1/metrics.json",
+    "C": "outputs/runs/lan_19/evaluation/test_best_2/metrics.json"
+  },
+  "images": [
+    {
+      "id": 20,
+      "true": 70,
+      "label": "rose",
+      "image": "../data/presentation_demo/test_20.png"
+    },
+    {
+      "id": 21,
+      "true": 49,
+      "label": "mountain",
+      "image": "../data/presentation_demo/test_21.png"
+    },
+    {
+      "id": 22,
+      "true": 75,
+      "label": "skunk",
+      "image": "../data/presentation_demo/test_22.png"
+    },
+    {
+      "id": 23,
+      "true": 29,
+      "label": "dinosaur",
+      "image": "../data/presentation_demo/test_23.png"
+    },
+    {
+      "id": 24,
+      "true": 21,
+      "label": "chimpanzee",
+      "image": "../data/presentation_demo/test_24.png"
+    },
+    {
+      "id": 25,
+      "true": 16,
+      "label": "can",
+      "image": "../data/presentation_demo/test_25.png"
+    },
+    {
+      "id": 26,
+      "true": 39,
+      "label": "keyboard",
+      "image": "../data/presentation_demo/test_26.png"
+    },
+    {
+      "id": 27,
+      "true": 8,
+      "label": "bicycle",
+      "image": "../data/presentation_demo/test_27.png"
+    },
+    {
+      "id": 28,
+      "true": 8,
+      "label": "bicycle",
+      "image": "../data/presentation_demo/test_28.png"
+    },
+    {
+      "id": 29,
+      "true": 70,
+      "label": "rose",
+      "image": "../data/presentation_demo/test_29.png"
+    }
+  ]
+}

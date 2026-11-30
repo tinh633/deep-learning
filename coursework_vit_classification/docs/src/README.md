@@ -15,6 +15,8 @@ Các mục dùng What, Why, Which, When, Where, How; Which nêu lựa chọn mod
 | 2_train.py | [2_train.md](2_train.md) | Một lượt tuning hoặc final, best/last và resume |
 | 3_evaluate.py | [3_evaluate.md](3_evaluate.md) | Metric, ROC/AUC/AP và predictions theo split |
 | 4_demo.py | [4_demo.md](4_demo.md) | Dự đoán một ảnh bằng checkpoint được chọn |
+| 5_report.py | [5_report.md](5_report.md) | Tổng hợp test/Top-5/lỗi, demo che vùng ViT |
+| 6_plot_report.py | [6_plot_report.md](6_plot_report.md) | Xuất9 PNG biểu đồ/ma trận từ artifact |
 
 Kiểm tra hỗ trợ ngoài src/: [tests/test_pipeline.py](test_pipeline.md) — regression CPU tổng hợp.
 

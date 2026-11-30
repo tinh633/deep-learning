@@ -25,7 +25,7 @@ Các accuracy bên dưới đều là **validation**, không phải test; best c
 | A | ConvNeXt-Base, freeze backbone | [lan_14](lan_14/) | 20/20 | 3e-4 | 81,46% | 9 |
 | B | ConvNeXt-Base, fine-tune toàn bộ | [lan_23](lan_23/) | 20/20 | 3e-5 | 89,70% | 13 |
 | C | ViT-B/16, freeze backbone | [lan_19](lan_19/) | 20/20 | 3e-4 | 82,08% | 9 |
-| D | ViT-B/16, fine-tune toàn bộ | Chưa có final local | — | — | — | — |
+| D | ViT-B/16, fine-tune toàn bộ | Không hoàn thành vì thời gian | — | — | — | — |
 
 Trong mỗi run final: dùng `best.pt` để đánh giá; `last.pt` lưu trạng thái cuối để resume/đối chiếu.
 A có guard dừng giữa epoch 20 rồi resume; history cuối đủ 20 epoch trong cùng run, không tính thêm final.
@@ -43,7 +43,7 @@ C có resume Colab → Kaggle; môi trường và giới hạn được ghi tron
 | C | [lan_18](lan_18/) | LR2 | 3e-4 | 5/5 | 81,84% | Chọn cho final lan_19 |
 
 Các pilot trên đều `completed`; final lấy cấu hình LR, không nối tiếp weights của pilot.
-D chưa có pilot local. Không gộp kết quả pilot vào bảng final.
+D không hoàn thành vì thời gian, không có pilot/final đầy đủ local. Không gộp kết quả pilot vào bảng final.
 
 ## Các smoke — kiểm tra kỹ thuật
 

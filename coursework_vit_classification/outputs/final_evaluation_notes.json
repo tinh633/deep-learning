@@ -1,0 +1,12 @@
+{
+  "B_first_attempt": {
+    "status": "stopped_by_memory_guard",
+    "error": "Windows commit available 3055.21484375 MiB below 3072 MiB threshold; RAM available 4819.73046875 MiB.",
+    "partial_report_saved": false,
+    "resolution": "Process exited, memory recovered, rerun same checkpoint/test/FP32/batch16 completed; no parameter or threshold change."
+  },
+  "D": {
+    "status": "not_completed",
+    "reason": "Time constraint; no final checkpoint/test result."
+  }
+}

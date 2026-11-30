@@ -4,7 +4,7 @@
 chi tiết được ghi trong `progress.md` của từng practice.
 
 - [Lịch sử workspace](progress_old.md): ghi chép cũ, không phải trạng thái hiện tại.
-- [Coursework ViT](../coursework_vit_classification/docs/progress.md): A/B/C đủ pilot/final, best val81,46%/89,70%/82,08%; B/C thành viên khác train, D chưa có final. HTML trình bày đã có; demo thực chưa đủ.
+- [Coursework ViT](../coursework_vit_classification/docs/progress.md): A/B/C đủ pilot/final, best val81,46%/89,70%/82,08%; B/C thành viên khác train, D không hoàn thành vì thời gian. Đã test A/B/C81,08%/89,20%/80,97%, HTML23 slide/9 PNG và demo che vùng thật.
 - 21/11: tải nhánh lab3 tại dc5394b vào worktree local lab3/ (practice_3), đủ 12 tệp LFS; fsck đạt, không merge vào cousework.
 - 21/11: nhập C_ban_giao từ da0d199 vào coursework lan_15–19; final C ở lan_19, raw artifacts nguyên vẹn, xem project progress/mapping.
 

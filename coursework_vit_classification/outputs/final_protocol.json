@@ -1,0 +1,46 @@
+{
+  "locked_at": "2026-11-28T04:03:04.523717+00:00",
+  "scope": "Final A/B/C fixed before new common test evaluation; no subsequent tuning",
+  "selection": "best validation accuracy; ties by validation loss, earliest epoch",
+  "checkpoints": {
+    "A": {
+      "run": "lan_14",
+      "checkpoint": "best.pt",
+      "epoch": 9,
+      "sha256": "fc5882c99f0fa97ec1526422daa36b616fa1fc5094e712b7b4828f0e99e5eb0d"
+    },
+    "B": {
+      "run": "lan_23",
+      "checkpoint": "best.pt",
+      "epoch": 13,
+      "sha256": "ac8d9d87ae5db8619f803a33be862b1c76e9dda3c152f52749cacfd240f61382"
+    },
+    "C": {
+      "run": "lan_19",
+      "checkpoint": "best.pt",
+      "epoch": 9,
+      "sha256": "dfd3a3fa43b5d8745b6acc2dc446701eb27593321afc5d02384b7958cba976e3"
+    }
+  },
+  "D": {
+    "status": "not_completed",
+    "reason": "Not completed within the available time budget; no final checkpoint or test result."
+  },
+  "test": {
+    "split": "official CIFAR-100 test",
+    "n": 10000,
+    "precision": "FP32",
+    "batch_size": 16,
+    "workers": 0,
+    "preprocessing": "resize224, ImageNet mean/std; checkpoint transforms unchanged"
+  },
+  "limitations": [
+    "C source package includes an earlier test evaluation; group-wide lock before that test was not confirmed. Preserve and disclose; new common evaluation does not undo that exposure.",
+    "One seed; 12 cross-split duplicate groups retained and reported."
+  ],
+  "training_provenance": {
+    "A": "local training",
+    "B": "another team member",
+    "C": "another team member"
+  }
+}

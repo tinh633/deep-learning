@@ -1,0 +1,15 @@
+{
+  "source": "outputs/final_report.json",
+  "files": [
+    "confusion_A.png",
+    "confusion_hard_A.png",
+    "confusion_B.png",
+    "confusion_hard_B.png",
+    "confusion_C.png",
+    "confusion_hard_C.png",
+    "metric_comparison.png",
+    "evaluation_cost.png",
+    "learning_curves.png"
+  ],
+  "scope": "Numeric plots only; no dataset pixels; matrix rows=true, columns=predicted; full test support100/class."
+}

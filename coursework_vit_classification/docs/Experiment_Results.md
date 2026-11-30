@@ -1,6 +1,6 @@
 # Kết quả và provenance A/B/C
 
-Cập nhật28/11/2026. Đây là **validation**, chưa phải bộ đánh giá test cuối chung.
+Cập nhật28/11/2026. Đây là **validation**, bảng validation; kết quả test chung ở [Final_Report](Final_Report.md).
 [Chỉ mục23 run](../outputs/runs/README.md) phân biệt14 smoke,6 pilot và3 final.
 
 ## Trách nhiệm và nguồn kết quả
@@ -11,7 +11,7 @@ Cập nhật28/11/2026. Đây là **validation**, chưa phải bộ đánh giá 
 - B lấy từ remote commit b754c2f, bản chuẩn hóa local lan_20–23; [manifest B](../outputs/import_B_manifest.json).
 - C lấy từ da0d199, đã đối chiếu blob cùng nội dung trên remote b754c2f, local lan_15–19;
   [manifest C](../outputs/import_C_manifest.json).
-- D chưa có gói final tích hợp; không tạo điểm0 hoặc suy ra chất lượng D từ smoke thất bại.
+- D không hoàn thành vì thời gian; không tạo điểm0 hoặc suy ra chất lượng D từ smoke thất bại.
 
 ## Final đã hoàn tất
 
@@ -49,7 +49,7 @@ Không dùng thời gian ở máy khác nhau làm benchmark trực tiếp CNN/Vi
 - Raw C `selected_from=lan_4` là nguồn LR2/local lan_18; raw B `selected_from=lan_25` là nguồn LR2/local lan_22.
   Phải tra manifest trước khi resume; không đổi metadata gốc hoặc resolve alias trực tiếp như run local.
 - Gói C có test nguồn, chưa xác nhận đủ bốn cấu hình/checkpoint được khóa trước test.
-  Không dùng test này để tuning; chưa coi là bảng test cuối của nhóm. A/B chưa có test artifact trong final local.
+  Không dùng test này để tuning; chưa coi là bảng test cuối của nhóm. A/B và C đã có test chung mới, nguồn ở Final_Report.
 - A/C có dấu hiệu overfitting cuối run; giữ best checkpoint. Gap train online/val không phải đánh giá cùng checkpoint/transform.
 - Một seed chưa chứng minh độ ổn định hoặc ưu thế tổng quát; cần D và đánh giá đúng protocol để kết luận đầy đủ.
 
@@ -57,6 +57,6 @@ Không dùng thời gian ở máy khác nhau làm benchmark trực tiếp CNN/Vi
 
 - [HTML trình bày](../visualization/presentation.html) bám10 nội dung PDF ViT, có snapshot history A/B/C thật và tương tác minh họa.
 - [Hướng dẫn HTML](design/Presentation.md): đọc/trình chiếu/in PDF; canvas attention là minh họa, chưa là attention từ model.
-- `Coursework_Report.ipynb` hiện0 cell; `Training_Monitor.ipynb` đọc artifact, không thay thế notebook demo yêu cầu.
-- Còn thiếu: D, bộ10–20 ảnh có nhãn, Top-5 trước/sau che,≥3 trường hợp phân tích và notebook demo/hướng dẫn.
-- Chưa có bảng macro-F1/lỗi theo lớp/benchmark cuối chung; không điền số liệu giả để lấp khoảng trống.
+- `Coursework_Report.ipynb` đã có nội dung đọc artifact/demo; mặc định không train/test.
+- D không hoàn thành do thời gian; đã có20 ảnh/Top-5,3 case che vùng thật,notebook và hướng dẫn.
+- Đã có macro-F1/lỗi theo lớp và timing end-to-end chung; không gọi đó là latency forward-only.

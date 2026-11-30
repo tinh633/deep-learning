@@ -23,5 +23,5 @@ Checkpoint smoke bị chặn mặc định, không dùng như model đã train �
 In năm nhãn có điểm cao nhất, lưu JSON model/checkpoint/epoch/phase và đường dẫn ảnh.
 Không sao chép pixel ảnh vào output Git; mỗi lần dự đoán tạo file số mới.
 Inference hiện là dòng lệnh; HTML có upload ảnh local để preview/che vùng, chưa có model inference hoặc web/API dự đoán.
-Bộ10–20 ảnh có nhãn, Top-5 trước/sau che và≥3 phân tích theo PDF còn thiếu.
+5_report.py đã tạo20 ảnh/Top-5 và3 case che vùng theo PDF; HTML preview upload không chạy inference mới.
 Ảnh ngoài 100 lớp vẫn bị ép vào một nhãn; confidence không mặc định được hiệu chỉnh.

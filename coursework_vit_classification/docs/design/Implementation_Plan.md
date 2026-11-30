@@ -1,5 +1,5 @@
 # Design — Thiết kế và kế hoạch triển khai
-
+Chốt28/11: A/B/C đã test chung; D không hoàn thành vì thời gian. [Báo cáo cuối](../Final_Report.md).
 Cập nhật28/11/2026: A/B/C hoàn tất smoke/pilot/final; B/C do các thành viên khác train. D chưa có gói tích hợp.
 Giảng viên đã xác nhận ViT classification trên CIFAR-100, không kết hợp Anti Face Deepfake.
 Định nghĩa bài toán: [Define](../define/Requirements_Analysis.md). Hiện trạng: [progress](../progress.md).
