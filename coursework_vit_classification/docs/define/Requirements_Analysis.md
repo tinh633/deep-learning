@@ -1,6 +1,6 @@
 # Define — Định nghĩa đồ án
 
-Cập nhật28/11/2026: A/B/C hoàn tất pilot/final; B/C do các thành viên khác train và bàn giao. D không hoàn thành vì thời gian; chốt3 exp.
+Cập nhật28/11/2026: A/B/C hoàn tất pilot/final; B/C do các thành viên khác train và bàn giao. D (lan_16–18) bổ sung 02/12: val 85,38%, chưa test; test chung chốt A/B/C.
 Đã có đánh giá test cuối A/B/C; test nguồn C có giới hạn protocol, xem [kết quả hiện tại](../Experiment_Results.md).
 Giảng viên đã xác nhận hướng ViT/CIFAR-100, không kết hợp Anti Face Deepfake.
 Thiết kế: [Implementation_Plan.md](../design/Implementation_Plan.md). Trạng thái: [progress](../progress.md).

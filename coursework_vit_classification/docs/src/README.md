@@ -24,7 +24,7 @@ Thứ tự: EDA → smoke → khóa protocol → pilot/final → evaluate → de
 Không import script đánh số để dùng lại hàm; các module chung không tự chạy pipeline.
 Train/evaluate có main guard để an toàn với worker trên Windows.
 
-A/B/C đã hoàn tất tuning/final thật; B/C là kết quả thành viên khác. D chưa có final; test cuối chung chưa thực hiện.
+A/B/C đã hoàn tất tuning/final thật; B/C là kết quả thành viên khác. D (lan_16–18) có pilot/final, val 85,38%, chưa test; test cuối chung A/B/C đã thực hiện 28/11.
 Config local giữ PHASE=final/A, RESUME_RUN=lan_14 và TRAINING_APPROVED=False để chặn train lặp.
 Các bài kiểm tra CPU dùng dữ liệu/model tổng hợp không được tính là kết quả CIFAR-100.
 

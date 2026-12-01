@@ -1,5 +1,5 @@
 # Quy trình và phân chia công việc thực nghiệm
-Chốt28/11: A/B/C đã test chung; D không hoàn thành vì thời gian. [Báo cáo cuối](../Final_Report.md).
+Chốt28/11: A/B/C đã test chung; D (lan_16–18) chỉ có validation, chưa test. [Báo cáo cuối](../Final_Report.md).
 
 Cập nhật28/11/2026: A local, B/C do các thành viên khác train và đã nhập; D chưa có gói tích hợp.
 Vai trò dưới đây giữ thiết kế phân công ban đầu, chưa ghi tên cá nhân.

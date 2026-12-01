@@ -11,7 +11,7 @@ Cập nhật28/11/2026. Đây là **validation**, bảng validation; kết quả
 - B lấy từ remote commit b754c2f, bản chuẩn hóa local lan_20–23; [manifest B](../outputs/import_B_manifest.json).
 - C lấy từ da0d199, đã đối chiếu blob cùng nội dung trên remote b754c2f, local lan_15–19;
   [manifest C](../outputs/import_C_manifest.json).
-- D không hoàn thành vì thời gian; không tạo điểm0 hoặc suy ra chất lượng D từ smoke thất bại.
+- D (lan_16–18) bổ sung 02/12/2026: val 85,38%, chưa test, chưa nằm trong final_protocol.json; không so sánh test với A/B/C.
 
 ## Final đã hoàn tất
 
@@ -32,7 +32,8 @@ A resume riêng epoch20 sau guard; C resume Colab→Kaggle với phiên bản th
 |---|---|---|---|---|---|
 | A | 1e-3 / lan_12 | 80,64% | 3e-4 / lan_13 | 80,78% | LR2 |
 | B | 1e-4 / lan_21 | 87,84% | 3e-5 / lan_22 | 89,42% | LR2 |
-| C | 1e-3 / lan_17 | 80,56% | 3e-4 / lan_18 | 81,84% | LR2 |
+| C | 1e-3 / nguồn lan_3 | 80,56% | 3e-4 / nguồn lan_4 | 81,84% | LR2 |
+| D | 1e-4 / lan_16 | 79,58% | 3e-5 / lan_17 | 85,06% | LR2 |
 
 Mỗi pilot5 epoch, chọn bằng validation theo protocol; không trộn pilot với bảng final.
 A/B/C cùng split45k/5k/10k, seed42, batch16, AdamW/WD0, AMP, workers0, không scheduler.
@@ -58,5 +59,5 @@ Không dùng thời gian ở máy khác nhau làm benchmark trực tiếp CNN/Vi
 - [HTML trình bày](../visualization/presentation.html) bám10 nội dung PDF ViT, có snapshot history A/B/C thật và tương tác minh họa.
 - [Hướng dẫn HTML](design/Presentation.md): đọc/trình chiếu/in PDF; canvas attention là minh họa, chưa là attention từ model.
 - `Coursework_Report.ipynb` đã có nội dung đọc artifact/demo; mặc định không train/test.
-- D không hoàn thành do thời gian; đã có20 ảnh/Top-5,3 case che vùng thật,notebook và hướng dẫn.
+- D mới có validation, chưa test; đã có20 ảnh/Top-5,3 case che vùng thật,notebook và hướng dẫn.
 - Đã có macro-F1/lỗi theo lớp và timing end-to-end chung; không gọi đó là latency forward-only.

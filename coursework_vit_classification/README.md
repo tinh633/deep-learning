@@ -3,7 +3,7 @@
 Trạng thái: đã triển khai tải CIFAR-100, split, EDA và HTML explorer.
 Đã có pipeline, monitor và HTML trình bày; Coursework_Report.ipynb đã có nội dung, notebook báo cáo/demo đọc artifact đã có.
 Giảng viên đã xác nhận hướng ViT classification trên CIFAR-100; không kết hợp Anti Face Deepfake.
-Cập nhật 28/11/2026: A/B/C đủ 2 pilot × 5 epoch + final 20 epoch; best val 81,46% / 89,70% / 82,08%.
+Cập nhật 28/11/2026: A/B/C đủ 2 pilot × 5 epoch + final 20 epoch; best val 81,46% / 89,70% / 82,08%. Cập nhật 02/12/2026: D (ViT-B/16 fine-tune) final 20 epoch, val 85,38%.
 B/C do các thành viên khác huấn luyện; local chỉ tích hợp/kiểm tra, giữ nguyên các gói B_ban_giao và C_ban_giao.
 Cặp hiện tại: ConvNeXt-Base/ViT-B16, khoảng 87,67/85,88 triệu tham số (chênh 2,09%).
 ConvNeXt A/B đã có smoke batch16 đạt; D/GPU vẫn cần kiểm chứng, số đo ResNet cũ không đại diện cặp mới.
@@ -47,10 +47,10 @@ Trong HTML, mục Không gian ảnh hỗ trợ chọn nhiều lớp, zoom/kéo v
 Xem [workflow dữ liệu](docs/design/Data_EDA.md) để biết thống kê và giới hạn.
 Pipeline tiếp theo: train → evaluate → demo; mã dùng chung ở src/.
 Dữ liệu đặt ở data/ và không commit. Kết quả chỉ sinh trong outputs/ khi chạy thực tế.
-Đã có A final lan_14, C nhập ở lan_15–19 và B nhập ở lan_20–23; D không hoàn thành vì giới hạn thời gian.
+Đã có A final lan_14, B nhập ở lan_20–23, C còn lan_15 và lan_19 (smoke/pilot C ở C_ban_giao vì lan_16–18 nay là D); D pilot/final ở lan_16–18, val 85,38%.
 B final best val 89,70%; [mapping B](outputs/import_B_manifest.json), [mapping C](outputs/import_C_manifest.json).
 Gói C có test nguồn cũ; lượt test chung mới sau khóa A/B/C đã hoàn tất. Không tuning theo test.
-[Báo cáo cuối và metric test](docs/Final_Report.md): A81,08%, B89,20%, C80,97%; D không hoàn thành vì thời gian.
+[Báo cáo cuối và metric test](docs/Final_Report.md): A81,08%, B89,20%, C80,97%; D chỉ có validation 85,38%, chưa test.
 Checkpoint trong các run smoke chỉ phục vụ kiểm chứng kỹ thuật, không phải model đã train đầy đủ.
 
 ## Kiểm tra smoke

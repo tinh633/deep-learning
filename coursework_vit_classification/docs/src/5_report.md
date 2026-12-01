@@ -26,6 +26,6 @@ Source: [5_report.py](../../src/5_report.py).
 - Ảnh trong data/ được ignore; khi clone cần dataset/checkpoint local và chạy script để tái sinh.
 - HTML đọc snapshot final_report; notebook Run All chỉ đọc artifact, tùy chọn rebuild demo mặc định tắt.
 - Source C có test cũ trước khi nhóm khóa chưa xác nhận; báo cáo công bố giới hạn, không coi test mới xóa giới hạn này.
-- D không hoàn thành vì thời gian; không có metric D hoặc điểm0 giả.
+- D chưa có test nên không có metric test D hoặc điểm0 giả; D chỉ có validation 85,38% (lan_18).
 
 - Bổ sung10 ảnh mới với demo, test IDs20–29; nút “10 ảnh mới” mở trực tiếp, xem Top-5 A/B/C. Các ảnh đã nằm trong test10.000 ảnh; không gọi là chưa từng đánh giá.

@@ -1,6 +1,6 @@
 # Báo cáo cuối A/B/C — CIFAR-100
 
-Chốt28/11/2026: chỉ đánh giá A/B/C; **D không hoàn thành do giới hạn thời gian**, không có final/test D.
+Chốt28/11/2026: test chung chỉ A/B/C. **D** (ViT-B/16 fine-tune, lan_16–18) bổ sung 02/12/2026: có pilot/final, best val 85,38%, **chưa có test D**; không đưa vào bảng test hoặc xếp hạng test.
 [HTML23 slide](../visualization/presentation.html), [notebook](../Coursework_Report.ipynb), [protocol](../outputs/final_protocol.json), [report JSON](../outputs/final_report.json).
 B/C do các thành viên khác train; local tích hợp, chuẩn hóa và đánh giá chung. Gói nguồn B/C giữ nguyên.
 

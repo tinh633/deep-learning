@@ -4,7 +4,8 @@ Lịch sử: [AI_usage_before_final_2026-11-28.md](AI_usage_before_final_2026-11
 
 ## 28/11/2026 — Chốt3 exp, đánh giá và báo cáo
 
-- Khóa A/B/C theo yêu cầu, ghi D không hoàn thành vì thời gian; B/C giữ provenance thành viên khác train.
+- Khóa A/B/C theo yêu cầu; B/C giữ provenance thành viên khác train.
+- 02/12/2026: AI cập nhật runs README, progress và docs trạng thái cho D (lan_16–18, chỉ validation); ghi xung đột tên lan_16–18 giữa C và D.
 - Chạy3_evaluate.py trên GPU cho10.000 ảnh/model; B dừng guard lần đầu rồi chạy lại đạt cùng cấu hình.
 - Tạo5_report.py để kiểm tra chéo predictions, tổng hợp metric/lỗi và chạy demo ViT3 case ×4 biến thể.
 - Tạo6_plot_report.py:9 PNG từ số liệu thực, không dùng pixel dataset trong biểu đồ Git.
