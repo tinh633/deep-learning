@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "phase": "final",
+  "epochs": 20,
+  "best_accuracy": 0.8538,
+  "best_loss": 0.5945928600460291,
+  "memory_at_end": {
+    "ram_available_mib": 3530.6875,
+    "process_rss_mib": 436.203125
+  }
+}

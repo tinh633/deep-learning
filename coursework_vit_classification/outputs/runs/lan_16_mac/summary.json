@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "phase": "tuning",
+  "epochs": 5,
+  "best_accuracy": 0.7958,
+  "best_loss": 0.7534689486861229,
+  "memory_at_end": {
+    "ram_available_mib": 5219.109375,
+    "process_rss_mib": 1292.0
+  }
+}
