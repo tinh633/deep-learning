@@ -27,6 +27,16 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 - Last published:4b5ee3b. Thay đổi chốt báo cáo hiện ở local, chưa commit/push.
 
 
+## 02/12/2026 — Bổ sung Exp D (ViT-B/16 fine-tune toàn bộ)
+
+- Đã có D tại lan_16–18 (commit "Add ViT training results lan_16 lan_17 lan_18"); `_mac` là bản sao giống hệt.
+- Pilot LR 5 epoch: 1e-4 → 79,58% (lan_16, CPU); 3e-5 → 85,06% (lan_17, MPS). Chọn 3e-5.
+- Final lan_18: 20/20 epoch, LR 3e-5, best val 85,38% (epoch 7), seed 42, batch 16.
+- Validation: B 89,70% > D 85,38% > C 82,08% > A 81,46%. Chưa có test D, chưa vào final_protocol.json.
+- Xung đột: local lan_16/17/18 trước là smoke/pilot C; manifest C không còn khớp, bản gốc ở C_ban_giao/.
+- Chưa cập nhật: Final_Report, Experiment_Results, presentation.html, notebook và các docs khác vẫn ghi "D không hoàn thành".
+- Cần quyết định: đánh giá test D ngoài protocol đã khóa hay chỉ báo cáo D ở mức validation; đổi tên D để hết trùng C.
+
 ## 28/11/2026 — Thêm10 ảnh demo mới
 
 - ID20–29, chưa xuất hiện trong demo cũ ID0–19; lấy nhãn/Top-5 từ test artifacts hiện có, không chạy test/tuning lại.

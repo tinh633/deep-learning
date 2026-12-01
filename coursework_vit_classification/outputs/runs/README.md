@@ -1,6 +1,6 @@
 # Chỉ mục các lần chạy coursework
 
-Cập nhật 27/11/2026. Đối chiếu `config.json`, `history.json`, `summary.json` và manifest bàn giao.
+Cập nhật 02/12/2026 (thêm D: lan_16–18). Đối chiếu `config.json`, `history.json`, `summary.json` và manifest bàn giao.
 Số `lan_N` là thứ tự lưu artifact local, không phải số lần train chính thức.
 
 ## Cách phân biệt
@@ -25,7 +25,9 @@ Các accuracy bên dưới đều là **validation**, không phải test; best c
 | A | ConvNeXt-Base, freeze backbone | [lan_14](lan_14/) | 20/20 | 3e-4 | 81,46% | 9 |
 | B | ConvNeXt-Base, fine-tune toàn bộ | [lan_23](lan_23/) | 20/20 | 3e-5 | 89,70% | 13 |
 | C | ViT-B/16, freeze backbone | [lan_19](lan_19/) | 20/20 | 3e-4 | 82,08% | 9 |
-| D | ViT-B/16, fine-tune toàn bộ | Không hoàn thành vì thời gian | — | — | — | — |
+| D | ViT-B/16, fine-tune toàn bộ | [lan_18](lan_18/) | 20/20 | 3e-5 | 85,38% | 7 |
+
+D train trên Mac (MPS), seed 42, batch 16; chưa có test D (không có `evaluation/`), chưa nằm trong `final_protocol.json`.
 
 Trong mỗi run final: dùng `best.pt` để đánh giá; `last.pt` lưu trạng thái cuối để resume/đối chiếu.
 A có guard dừng giữa epoch 20 rồi resume; history cuối đủ 20 epoch trong cùng run, không tính thêm final.
@@ -39,11 +41,14 @@ C có resume Colab → Kaggle; môi trường và giới hạn được ghi tron
 | A | [lan_13](lan_13/) | LR2 | 3e-4 | 5/5 | 80,78% | Chọn cho final lan_14 |
 | B | [lan_21](lan_21/) | LR1 | 1e-4 | 5/5 | 87,84% | Không chọn |
 | B | [lan_22](lan_22/) | LR2 | 3e-5 | 5/5 | 89,42% | Chọn cho final lan_23 |
-| C | [lan_17](lan_17/) | LR1 | 1e-3 | 5/5 | 80,56% | Không chọn |
-| C | [lan_18](lan_18/) | LR2 | 3e-4 | 5/5 | 81,84% | Chọn cho final lan_19 |
+| C | [nguồn lan_3](../../../C_ban_giao/training/lan_3/) | LR1 | 1e-3 | 5/5 | 80,56% | Không chọn |
+| C | [nguồn lan_4](../../../C_ban_giao/training/lan_4/) | LR2 | 3e-4 | 5/5 | 81,84% | Chọn cho final lan_19 |
+| D | [lan_16](lan_16/) | LR1 | 1e-4 | 5/5 | 79,58% | Không chọn (CPU, epoch 4) |
+| D | [lan_17](lan_17/) | LR2 | 3e-5 | 5/5 | 85,06% | Chọn cho final lan_18 (MPS, epoch 3) |
 
 Các pilot trên đều `completed`; final lấy cấu hình LR, không nối tiếp weights của pilot.
-D không hoàn thành vì thời gian, không có pilot/final đầy đủ local. Không gộp kết quả pilot vào bảng final.
+Pilot C trỏ về gói nguồn vì local `lan_17/lan_18` đã bị D chiếm (xem mục nguồn bàn giao).
+`lan_16_mac`, `lan_17_mac`, `lan_18_mac` có `best.pt` giống hệt `lan_16/17/18` (bản sao D). Không gộp pilot vào bảng final.
 
 ## Các smoke — kiểm tra kỹ thuật
 
@@ -61,7 +66,7 @@ D không hoàn thành vì thời gian, không có pilot/final đầy đủ local
 | [lan_10](lan_10/) | A / ConvNeXt-Base freeze | failed | Guard bộ nhớ sau 1 batch; chưa hoàn tất workflow |
 | [lan_11](lan_11/) | A / ConvNeXt-Base freeze | passed | Smoke batch 16, 32 train/16 val; đủ 12 check |
 | [lan_15](lan_15/) | C / ViT-B/16 freeze | passed | Smoke nguồn C, tên nguồn lan_1 |
-| [lan_16](lan_16/) | C / ViT-B/16 freeze | passed | Smoke nguồn C, tên nguồn lan_2 |
+| [nguồn lan_2](../../../C_ban_giao/smoke/lan_2/) | C / ViT-B/16 freeze | passed | Smoke nguồn C; local `lan_16` nay là pilot D |
 | [lan_20](lan_20/) | B / ConvNeXt-Base fine-tune | passed | Smoke nguồn B, 32 train/16 val; đủ 12 check |
 
 `replay_reference.pt` ở lan_20 chỉ dùng đối chiếu smoke, không phải checkpoint phân loại để báo cáo.
@@ -69,10 +74,14 @@ D không hoàn thành vì thời gian, không có pilot/final đầy đủ local
 ## Nguồn bàn giao và lưu ý khi đọc tên run
 
 - C: `smoke/lan_1, lan_2` → local `lan_15, lan_16`;
-  `training/lan_3, lan_4, lan_5` → local `lan_17, lan_18, lan_19`.
+  `training/lan_3, lan_4, lan_5` → local `lan_17, lan_18, lan_19` (theo manifest lúc nhập).
+- **Xung đột tên:** D (lan_16–18) ghi đè local `lan_16/17/18` của C; hash `config.json`/`summary.json` hiện tại
+  không còn khớp [manifest C](../import_C_manifest.json). Bản gốc C còn nguyên trong `C_ban_giao/`
+  (smoke/lan_2, training/lan_3, lan_4). Chỉ `lan_15` và `lan_19` của C còn khớp manifest.
 - B: `smoke, LR1, LR2, final` → local `lan_20, lan_21, lan_22, lan_23`.
-- Giữ nguyên raw config/log/checkpoint: `selected_from=lan_4` trong C nghĩa là local `lan_18`;
-  `selected_from=lan_25` trong B nghĩa là local `lan_22`. Phải áp dụng mapping trước khi resume.
+- Giữ nguyên raw config/log/checkpoint: `selected_from=lan_4` trong C nghĩa là pilot LR2 nguồn lan_4
+  (local `lan_18` cũ, nay là final D); `selected_from=lan_25` trong B nghĩa là local `lan_22`.
+  Phải áp dụng mapping trước khi resume.
 - C chỉ bàn giao checkpoint final; thiếu checkpoint pilot không có nghĩa pilot chưa chạy.
 - Gói C có artifact test nguồn; chưa xác nhận đủ bốn checkpoint được khóa trước test.
   Không dùng kết quả test đó để tuning tiếp; nhập bàn giao không chạy test mới.
