@@ -56,7 +56,7 @@ Không dùng thời gian ở máy khác nhau làm benchmark trực tiếp CNN/Vi
 
 ## Sản phẩm trình bày và phần còn thiếu
 
-- [HTML trình bày](../visualization/presentation.html) bám10 nội dung PDF ViT, có snapshot history A/B/C thật và tương tác minh họa.
+- [HTML trình bày](../visualization/presentation.html) bám10 nội dung PDF ViT, có snapshot history A/B/C/D thật (D chỉ validation) và tương tác minh họa.
 - [Hướng dẫn HTML](design/Presentation.md): đọc/trình chiếu/in PDF; canvas attention là minh họa, chưa là attention từ model.
 - `Coursework_Report.ipynb` đã có nội dung đọc artifact/demo; mặc định không train/test.
 - D mới có validation, chưa test; đã có20 ảnh/Top-5,3 case che vùng thật,notebook và hướng dẫn.

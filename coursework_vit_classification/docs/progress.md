@@ -34,7 +34,8 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 - Final lan_18: 20/20 epoch, LR 3e-5, best val 85,38% (epoch 7), seed 42, batch 16.
 - Validation: B 89,70% > D 85,38% > C 82,08% > A 81,46%. Chưa có test D, chưa vào final_protocol.json.
 - Xung đột: local lan_16/17/18 trước là smoke/pilot C; manifest C không còn khớp, bản gốc ở C_ban_giao/.
-- Đã cập nhật docs mô tả D (README, Final_Report, Experiment_Results, AI_usage, design, define, src). Chưa cập nhật: presentation.html, Coursework_Report.ipynb, Training_Monitor.ipynb, final_report/final_validation.json (vẫn ghi D không hoàn thành).
+- Đã cập nhật docs mô tả D và sinh lại presentation.html (snapshot có D lan_18, thanh/đường học validation), Coursework_Report.ipynb (mục D validation), Training_Monitor.ipynb (chạy lại, ẩn bản sao `_mac`).
+- Kiểm tra: Chrome headless thấy D 85,38%, đường học lan_18 best epoch 7; hai notebook chạy hết, không lỗi. Chưa sửa final_report/final_validation.json (khóa theo protocol A/B/C).
 - Cần quyết định: đánh giá test D ngoài protocol đã khóa hay chỉ báo cáo D ở mức validation; đổi tên D để hết trùng C.
 
 ## 28/11/2026 — Thêm10 ảnh demo mới
