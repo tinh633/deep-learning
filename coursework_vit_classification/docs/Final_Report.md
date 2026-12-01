@@ -1,7 +1,7 @@
 # Báo cáo cuối A/B/C — CIFAR-100
 
 Chốt28/11/2026: test chung chỉ A/B/C. **D** (ViT-B/16 fine-tune, lan_16–18) bổ sung 02/12/2026: có pilot/final, best val 85,38%, **chưa có test D**; không đưa vào bảng test hoặc xếp hạng test.
-[HTML23 slide](../visualization/presentation.html), [notebook](../Coursework_Report.ipynb), [protocol](../outputs/final_protocol.json), [report JSON](../outputs/final_report.json).
+[HTML24 slide](../visualization/presentation.html), [notebook](../Coursework_Report.ipynb), [protocol](../outputs/final_protocol.json), [report JSON](../outputs/final_report.json).
 B/C do các thành viên khác train; local tích hợp, chuẩn hóa và đánh giá chung. Gói nguồn B/C giữ nguyên.
 
 ## Kết quả official test
@@ -54,13 +54,55 @@ Peak allocated chỉ là tensor CUDA, không phải tổng VRAM driver. Không s
 - Ảnh demo và PDF có pixel dataset chỉ ở data/presentation_demo/, được ignore; không đưa lên Git.
 - PDF local: data/presentation_demo/ViT_Final_Report.pdf; HTML mở trực tiếp được, có snapshot thật.
 
+## Đánh giá chốt
+
+D (lan_16–18) chỉ có validation; mọi so sánh có D dưới đây là validation, không phải test.
+
+### 1. Dữ liệu ít so với model: overfit là hiển nhiên, nhưng model vẫn học được
+
+- 45.000 ảnh train (450 ảnh/lớp) so với 85,9–87,7 triệu tham số: ≈1.900 tham số cho mỗi ảnh.
+- Fine-tune gần thuộc lòng tập train: train cuối run 99,19% (B), 98,82% (D) so với val 88,98% / 85,36%; train loss 0,03–0,04.
+- Val loss thấp nhất ở epoch 3 rồi tăng: B 0,352 → 0,537; D 0,530 → 0,700. Accuracy val đỉnh muộn hơn (epoch 13 và 7): model ngày càng tự tin quá mức.
+- Overfit không chỉ do số tham số: A/C chỉ học head (102.500 / 76.900 tham số) vẫn lệch train–val 11,8 / 14,3 điểm. 45.000 ảnh là ít ngay cả cho head; weight decay 0 và chỉ lật ngang nên ít chính quy hóa.
+- Vẫn học được: val 81–90% trên 100 lớp (ngẫu nhiên 1%); test A 81,08%, B 89,20%, C 80,97%. Phần lớn nhờ weights pretrained ImageNet, không phải học từ đầu trên 45.000 ảnh.
+- Dùng best checkpoint (epoch 7–13), không dùng epoch 20. Val loss và accuracy chọn epoch khác nhau (3 so với 7/13); protocol chọn theo accuracy, tie-break loss, chưa so sánh tiêu chí loss trên test vì không tuning theo test.
+- Test thấp hơn val 0,4–1,1 điểm (A 81,46→81,08; B 89,70→89,20; C 82,08→80,97): chọn theo validation không lạc quan quá mức.
+
+### 2. Thời gian train lâu
+
+| Exp | Final 20 epoch | Cả pilot + final | Máy | s/epoch |
+|---|---|---|---|---|
+| A | 1,87 h | 2,81 h | RTX 3050 Laptop | 336 |
+| B | 5,59 h | 9,09 h | RTX 3050 Laptop | 1.006 |
+| C | 1,77 h | 2,69 h | Tesla T4 | 318 |
+| D | 14,74 h | 28,97 h | Apple MPS (pilot lan_16 chạy CPU 10,53 h) | 2.653 |
+
+- Fine-tune tốn ≈3× (ConvNeXt) đến ≈8× (ViT) freeze, nhưng khác GPU và D không dùng AMP: không dùng làm benchmark.
+- B hơn A +8,24 điểm val cho ≈3× thời gian; D hơn C +3,30 điểm cho ≈8× (khác máy).
+- Best epoch 7–13/20 nên 35% (B) đến 65% (D) thời gian sau best không cải thiện val. Early stopping có thể cắt nhiều giờ; chưa thử để giữ protocol.
+- Pilot LR 1e-4 của D chạy CPU 10,53 h nhưng không được chọn. Ngân sách giờ train là lý do chỉ có 1 seed, 2 LR mỗi pilot và D chưa test.
+
+### 3. Chọn model phù hợp dữ liệu
+
+- Dữ liệu ít: ưu tiên pretrained và LR nhỏ. LR 3e-5 hơn 1e-4 (B 89,42% so với 87,84%; D 85,06% so với 79,58%); fine-tune hơn freeze.
+- Freeze: ConvNeXt ≈ ViT (test 81,08% / 80,97%). Fine-tune: ConvNeXt hơn ViT 4,32 điểm val (B 89,70% so với D 85,38%).
+- Giải thích khả dĩ, chưa kiểm chứng: ViT ít thiên kiến cục bộ nên cần nhiều dữ liệu hơn; chỉ 1 seed.
+- Tiêu chí chọn: tỉ lệ dữ liệu/tham số; pretrained gần miền dữ liệu; ngân sách giờ GPU và VRAM; chọn bằng validation, không bằng test; báo cả chi phí cùng accuracy.
+- Với dữ liệu này: B chính xác nhất (test 89,20%); A/C rẻ nhất (≈2 giờ, ≈81%); D tốn nhất nhưng val vẫn thấp hơn B.
+- Chưa thử: model nhỏ hơn (ConvNeXt-Tiny, ViT-S), mở một phần block cuối, augmentation mạnh hơn, weight decay > 0, scheduler, nhiều seed.
+
+### 4. Chốt tổng
+
+- Tốt nhất: B (test 89,20%, F1 0,8919). A ≈ C (81,08% / 80,97%). D val 85,38%, xếp sau B, chưa test.
+- Không kết luận tổng quát: 1 seed, 12 nhóm trùng, khác máy, D ngoài protocol đã khóa.
+
 ## Giới hạn và kiểm chứng
 
-- D thiếu do thời gian; không đối chiếu CNN/ViT khi cả hai cùng full fine-tune.
+- D chưa test; so sánh CNN/ViT khi cùng fine-tune chỉ ở mức validation (B 89,70% so với D 85,38%).
 - Một seed,12 nhóm duplicate xuyên split giữ nguyên và công bố.
 - C có test nguồn cũ trước thời điểm khóa nhóm chưa xác nhận; test mới không xóa giới hạn này.
 - B lần đầu dừng guard commit3055,21 MiB; thoát tiến trình, bộ nhớ hồi phục, chạy lại cùng protocol thành công; không hạ guard.
 - Attention lý thuyết là minh họa; chưa có heatmap attention thật, không gán demo mask thành attention.
-- Edge headless:23 slide, metric/ảnh/PNG, filter100 lớp, điều hướng, mobile/desktop, file/HTTP và in đạt; không lỗi JS.
+- Edge headless 28/11:23 slide, metric/ảnh/PNG, filter100 lớp, điều hướng, mobile/desktop, file/HTTP và in đạt; không lỗi JS.
 
 - Bổ sung10 ảnh mới với demo, test IDs20–29; nút “10 ảnh mới” mở trực tiếp, xem Top-5 A/B/C. Các ảnh đã nằm trong test10.000 ảnh; không gọi là chưa từng đánh giá.

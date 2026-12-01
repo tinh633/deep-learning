@@ -38,6 +38,12 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 - Kiểm tra: Chrome headless thấy D 85,38%, đường học lan_18 best epoch 7; hai notebook chạy hết, không lỗi. Chưa sửa final_report/final_validation.json (khóa theo protocol A/B/C).
 - Cần quyết định: đánh giá test D ngoài protocol đã khóa hay chỉ báo cáo D ở mức validation; đổi tên D để hết trùng C.
 
+## 02/12/2026 — Đánh giá chốt
+
+- Thêm mục "Đánh giá chốt" vào Final_Report, slide mới trong presentation.html (24 slide) và notebook báo cáo.
+- Chốt 3 ý: dữ liệu ít so với model nên overfit hiển nhiên nhưng vẫn học được; thời gian train lâu; cách chọn model theo dữ liệu.
+- Số liệu lấy từ history/config: gap train–val, val loss, giờ train, tham số; D vẫn chỉ validation.
+
 ## 28/11/2026 — Thêm10 ảnh demo mới
 
 - ID20–29, chưa xuất hiện trong demo cũ ID0–19; lấy nhãn/Top-5 từ test artifacts hiện có, không chạy test/tuning lại.

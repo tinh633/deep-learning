@@ -43,7 +43,7 @@ Nhấn Trình chiếu; dùng Trước/Tiếp hoặc phím trái/phải; Escape �
 Phím trái/phải không đổi slide khi focus trong input/select/canvas để giữ tương tác của chúng.
 Nhấn In/lưu PDF rồi chọn Save as PDF; kiểm tra bản PDF trước khi dùng làm sản phẩm nộp.
 Notebook/ảnh demo đã có; HTML dùng snapshot thực, file mode đọc được, dữ liệu pixel chỉ lưu local.
-Xem [Final_Report](../Final_Report.md);9 PNG trong outputs/report_figures,23 slide mặc định trình chiếu.
+Xem [Final_Report](../Final_Report.md);9 PNG trong outputs/report_figures,24 slide mặc định trình chiếu.
 
 ## Kiểm chứng
 
