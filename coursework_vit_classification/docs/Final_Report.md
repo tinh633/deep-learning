@@ -47,13 +47,13 @@ Peak allocated chỉ là tensor CUDA, không phải tổng VRAM driver. Không s
 - ViT C chạy lại3 case ×4 biến thể: gốc, che giữa/trái/phải, RGB12880×80 trước normalization.
 - Case ID10: sea bị đoán forest ở ảnh gốc; che trái đổi Top-1 sang sea. Không suy ra quan hệ nhân quả từ một mask.
 - ID0 mountain giữ Top-1 nhưng score thay đổi; ID5 tulip tiếp tục bị nhầm orchid dù score nhãn thật đổi.
-- [9 ảnh biểu đồ/ma trận](../outputs/report_figures/manifest.json):3 confusion100 lớp,3 subset12 lớp khó, metric, chi phí và đường học.
+- [11 ảnh biểu đồ/ma trận](../outputs/report_figures/manifest.json): 4 confusion100 lớp, 4 subset12 lớp khó, metric, chi phí và đường học, gồm D (sau khóa).
 - Ma trận: hàng thật/cột dự đoán; subset bỏ các cột khác nên tổng hàng hiển thị không nhất thiết bằng100.
 
 ## Tái lập và sản phẩm
 
 - src/3_evaluate.py là pipeline test chung; protocol cố định best A9/B13/C9 trước test mới.
-- src/5_report.py tổng hợp metrics/demo; src/6_plot_report.py xuất PNG không đọc pixel dataset.
+- src/5_report.py tổng hợp metrics/demo (A/B/C khóa); src/6_plot_report.py xuất PNG, thêm D từ D_ban_giao (không đọc pixel dataset).
 - Coursework_Report Run All chỉ đọc artifact; REBUILD_DEMO=False mặc định, không train/test ngầm.
 - Ảnh demo và PDF có pixel dataset chỉ ở data/presentation_demo/, được ignore; không đưa lên Git.
 - PDF local: data/presentation_demo/ViT_Final_Report.pdf; HTML mở trực tiếp được, có snapshot thật.

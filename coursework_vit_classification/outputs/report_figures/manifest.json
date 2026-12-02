@@ -1,5 +1,5 @@
 {
-  "source": "outputs/final_report.json",
+  "source": "outputs/final_report.json + D_ban_giao/training/lan_18/evaluation/test_best_1/metrics.json (D, post-lock)",
   "files": [
     "confusion_A.png",
     "confusion_hard_A.png",
@@ -7,6 +7,8 @@
     "confusion_hard_B.png",
     "confusion_C.png",
     "confusion_hard_C.png",
+    "confusion_D.png",
+    "confusion_hard_D.png",
     "metric_comparison.png",
     "evaluation_cost.png",
     "learning_curves.png"
