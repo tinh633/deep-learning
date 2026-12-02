@@ -5,21 +5,43 @@
   "dataset": "CIFAR-100",
   "smoke_run": "lan_19",
   "pilot_lr1": {
-    "run": "lan_20",
+    "run": "lan_16",
     "lr": 0.0001,
-    "best_val_accuracy": 79.16
+    "best_val_accuracy": 79.58,
+    "device": "cpu"
   },
   "pilot_lr2": {
-    "run": "lan_21",
+    "run": "lan_17",
     "lr": 3e-05,
-    "best_val_accuracy": 83.82
+    "best_val_accuracy": 85.06,
+    "device": "mps"
   },
-  "selected_from": "lan_21",
-  "final_run": "lan_22",
+  "selected_from": "lan_17",
+  "final_run": "lan_18",
   "final_epochs_completed": 20,
   "final_epochs_required": 20,
   "final_status": "completed",
-  "best_final_val_accuracy": 84.92,
-  "best_final_epoch": 6,
-  "test_status": "not_run"
+  "best_final_val_accuracy": 85.38,
+  "best_final_epoch": 7,
+  "test_status": "completed",
+  "test_run": "lan_18",
+  "test_checkpoint": "best.pt",
+  "test_epoch": 7,
+  "test_images": 10000,
+  "test_accuracy": 84.96,
+  "test_top5_accuracy": 97.87,
+  "test_macro_f1": 84.9825,
+  "test_macro_auc": 99.6672,
+  "test_macro_ap": 91.7652,
+  "test_device": "cpu",
+  "previous_handoff": {
+    "pilot_lr1_run": "lan_20",
+    "pilot_lr1_best_val_accuracy": 79.16,
+    "pilot_lr2_run": "lan_21",
+    "pilot_lr2_best_val_accuracy": 83.82,
+    "final_run": "lan_22",
+    "best_final_val_accuracy": 84.92,
+    "best_final_epoch": 6,
+    "test_status": "not_run"
+  }
 }

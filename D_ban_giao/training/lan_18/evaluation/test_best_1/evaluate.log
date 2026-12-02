@@ -1,0 +1,2 @@
+lan_18 best.pt epoch=7 test n=10000
+accuracy=0.8496 macro-F1=0.8498
