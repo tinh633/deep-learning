@@ -27,7 +27,7 @@ Các accuracy bên dưới đều là **validation**, không phải test; best c
 | C | ViT-B/16, freeze backbone | [lan_19](lan_19/) | 20/20 | 3e-4 | 82,08% | 9 |
 | D | ViT-B/16, fine-tune toàn bộ | [lan_18](lan_18/) | 20/20 | 3e-5 | 85,38% | 7 |
 
-D train trên Mac (MPS), seed 42, batch 16; chưa có test D (không có `evaluation/`), chưa nằm trong `final_protocol.json`.
+D train trên Mac (MPS), seed 42, batch 16; test D (84,96%, F1 0,8498) chạy sau khóa trên CPU, lưu ở `D_ban_giao/training/lan_18/evaluation/test_best_1`; chưa nằm trong `final_protocol.json`.
 
 Trong mỗi run final: dùng `best.pt` để đánh giá; `last.pt` lưu trạng thái cuối để resume/đối chiếu.
 A có guard dừng giữa epoch 20 rồi resume; history cuối đủ 20 epoch trong cùng run, không tính thêm final.

@@ -1,6 +1,6 @@
 # Design — Thiết kế và kế hoạch triển khai
-Chốt28/11: A/B/C đã test chung; D (lan_16–18) chỉ có validation, chưa test. [Báo cáo cuối](../Final_Report.md).
-Cập nhật28/11/2026: A/B/C hoàn tất smoke/pilot/final; B/C do các thành viên khác train. D đã có lan_16–18 (02/12), chưa test.
+Chốt28/11: A/B/C đã test chung; D (lan_16–18) có validation 85,38% và test sau khóa 84,96%. [Báo cáo cuối](../Final_Report.md).
+Cập nhật28/11/2026: A/B/C hoàn tất smoke/pilot/final; B/C do các thành viên khác train. D đã có lan_16–18 (02/12), test sau khóa 84,96%.
 Giảng viên đã xác nhận ViT classification trên CIFAR-100, không kết hợp Anti Face Deepfake.
 Định nghĩa bài toán: [Define](../define/Requirements_Analysis.md). Hiện trạng: [progress](../progress.md).
 

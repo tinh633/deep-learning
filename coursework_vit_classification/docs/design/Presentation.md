@@ -16,7 +16,7 @@
 - Canvas cảnh hình học tự dựng minh họa patch và che vùng; không nhúng pixel dataset.
 - Patch explorer cho P8/16/32 chỉ tính hình học; checkpoint thực vẫn ViT-B/16, không đổi model từ giao diện.
 - Attention8×8 dùng số minh họa chuẩn hóa từng hàng, không lấy từ checkpoint hoặc giả lập inference.
-- Đã có20 ảnh/Top-5,3 case che vùng thật,notebook đọc artifact; slide ghi D ở mức validation (85,38%), chưa test.
+- Đã có20 ảnh/Top-5,3 case che vùng thật,notebook đọc artifact; slide ghi D validation 85,38% và test sau khóa 84,96%.
 - Phân biệt demo ImageNet1K gốc với checkpoint CIFAR-100 về tập lớp và preprocessing.
 - Không sửa pipeline train/evaluate hoặc mở test mới trong công việc trình bày.
 
@@ -26,7 +26,7 @@
 - Nhúng snapshot ngày27/11/2026 để file mở độc lập vẫn có biểu đồ và nội dung đầy đủ.
 - Nút đọc lại history tải JSON local qua HTTP, kiểm tra giá trị hữu hạn; khi lỗi giữ snapshot và báo rõ.
 - Snapshot không tự cập nhật khi history thay đổi; khi giao bản mới cần đồng bộ dữ liệu nhúng.
-- D chỉ có validation 85,38% (lan_18), chưa test; HTML/notebook hiển thị D riêng, không gán điểm0 hoặc xếp hạng test.
+- D (lan_18): validation 85,38%, test sau khóa 84,96% (CPU, ngoài protocol khóa); HTML/notebook ghi chú rõ cột D là bổ sung.
 - Không dùng test nguồn C làm kết quả cuối chung; trạng thái khóa bốn checkpoint trước test chưa xác nhận.
 - Sơ đồ là vector tự dựng theo paper/mã nguồn; không sao chép ảnh paper, không cần asset ngoài.
 

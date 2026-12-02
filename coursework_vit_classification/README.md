@@ -50,7 +50,7 @@ Dữ liệu đặt ở data/ và không commit. Kết quả chỉ sinh trong out
 Đã có A final lan_14, B nhập ở lan_20–23, C còn lan_15 và lan_19 (smoke/pilot C ở C_ban_giao vì lan_16–18 nay là D); D pilot/final ở lan_16–18, val 85,38%.
 B final best val 89,70%; [mapping B](outputs/import_B_manifest.json), [mapping C](outputs/import_C_manifest.json).
 Gói C có test nguồn cũ; lượt test chung mới sau khóa A/B/C đã hoàn tất. Không tuning theo test.
-[Báo cáo cuối và metric test](docs/Final_Report.md): A81,08%, B89,20%, C80,97%; D chỉ có validation 85,38%, chưa test.
+[Báo cáo cuối và metric test](docs/Final_Report.md): A81,08%, B89,20%, C80,97%; D val 85,38%, test bổ sung sau khóa 84,96% (CPU).
 Checkpoint trong các run smoke chỉ phục vụ kiểm chứng kỹ thuật, không phải model đã train đầy đủ.
 
 ## Kiểm tra smoke

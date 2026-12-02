@@ -90,4 +90,4 @@ PCA/t-SNE RGB hiện có trong EDA không phải attention hoặc embedding củ
 
 So C/D để đo lợi ích fine-tune; đối chiếu A/C và B/D theo cùng protocol.
 Trình bày accuracy/macro-F1, lỗi theo lớp và thời gian/VRAM bên cạnh chênh lệch tham số.
-ViT không bắt buộc thắng CNN; C đã có kết quả validation, D (fine-tune toàn bộ) val 85,38%, chưa test; xem [kết quả và giới hạn](../Experiment_Results.md).
+ViT không bắt buộc thắng CNN; C đã có kết quả validation, D (fine-tune toàn bộ) val 85,38%, test sau khóa 84,96%; xem [kết quả và giới hạn](../Experiment_Results.md).

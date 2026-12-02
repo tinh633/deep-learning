@@ -11,7 +11,7 @@ Cập nhật28/11/2026. Đây là **validation**, bảng validation; kết quả
 - B lấy từ remote commit b754c2f, bản chuẩn hóa local lan_20–23; [manifest B](../outputs/import_B_manifest.json).
 - C lấy từ da0d199, đã đối chiếu blob cùng nội dung trên remote b754c2f, local lan_15–19;
   [manifest C](../outputs/import_C_manifest.json).
-- D (lan_16–18) bổ sung 02/12/2026: val 85,38%, chưa test, chưa nằm trong final_protocol.json; không so sánh test với A/B/C.
+- D (lan_16–18) bổ sung 02/12/2026: val 85,38%; test 1 lần sau khóa (CPU, FP32): 84,96%, F1 0,8498; chưa nằm trong final_protocol.json, ghi riêng trong [Final_Report](Final_Report.md).
 
 ## Final đã hoàn tất
 
@@ -56,8 +56,8 @@ Không dùng thời gian ở máy khác nhau làm benchmark trực tiếp CNN/Vi
 
 ## Sản phẩm trình bày và phần còn thiếu
 
-- [HTML trình bày](../visualization/presentation.html) bám10 nội dung PDF ViT, có snapshot history A/B/C/D thật (D chỉ validation) và tương tác minh họa.
+- [HTML trình bày](../visualization/presentation.html) bám10 nội dung PDF ViT, có snapshot history A/B/C/D thật (D validation và test bổ sung sau khóa) và tương tác minh họa.
 - [Hướng dẫn HTML](design/Presentation.md): đọc/trình chiếu/in PDF; canvas attention là minh họa, chưa là attention từ model.
 - `Coursework_Report.ipynb` đã có nội dung đọc artifact/demo; mặc định không train/test.
-- D mới có validation, chưa test; đã có20 ảnh/Top-5,3 case che vùng thật,notebook và hướng dẫn.
+- D có validation và test bổ sung (84,96%); đã có20 ảnh/Top-5,3 case che vùng thật,notebook và hướng dẫn.
 - Đã có macro-F1/lỗi theo lớp và timing end-to-end chung; không gọi đó là latency forward-only.

@@ -1,5 +1,5 @@
 # Chiến lược huấn luyện và tuning hyperparameter
-Chốt28/11: A/B/C đã test chung; D (lan_16–18) chỉ có validation, chưa test. [Báo cáo cuối](../Final_Report.md).
+Chốt28/11: A/B/C đã test chung; D (lan_16–18) có validation 85,38% và test sau khóa 84,96% (CPU). [Báo cáo cuối](../Final_Report.md).
 
 Cập nhật28/11/2026: A/B/C đủ smoke/pilot/final; B/C do các thành viên khác train và bàn giao. D bổ sung 02/12 (lan_16–18).
 Phạm vi ViT/CIFAR-100 đã được giảng viên xác nhận.

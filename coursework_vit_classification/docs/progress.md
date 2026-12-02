@@ -32,7 +32,7 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 - Đã có D tại lan_16–18 (commit "Add ViT training results lan_16 lan_17 lan_18"); `_mac` là bản sao giống hệt.
 - Pilot LR 5 epoch: 1e-4 → 79,58% (lan_16, CPU); 3e-5 → 85,06% (lan_17, MPS). Chọn 3e-5.
 - Final lan_18: 20/20 epoch, LR 3e-5, best val 85,38% (epoch 7), seed 42, batch 16.
-- Validation: B 89,70% > D 85,38% > C 82,08% > A 81,46%. Chưa có test D, chưa vào final_protocol.json.
+- Validation: B 89,70% > D 85,38% > C 82,08% > A 81,46%. Test D (sau khóa, CPU): 84,96%, F1 0,8498; chưa vào final_protocol.json.
 - Xung đột: local lan_16/17/18 trước là smoke/pilot C; manifest C không còn khớp, bản gốc ở C_ban_giao/.
 - Đã cập nhật docs mô tả D và sinh lại presentation.html (snapshot có D lan_18, thanh/đường học validation), Coursework_Report.ipynb (mục D validation), Training_Monitor.ipynb (chạy lại, ẩn bản sao `_mac`).
 - Kiểm tra: Chrome headless thấy D 85,38%, đường học lan_18 best epoch 7; hai notebook chạy hết, không lỗi. Chưa sửa final_report/final_validation.json (khóa theo protocol A/B/C).
@@ -49,3 +49,8 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 - ID20–29, chưa xuất hiện trong demo cũ ID0–19; lấy nhãn/Top-5 từ test artifacts hiện có, không chạy test/tuning lại.
 - HTML có10 thumbnail,nút mở nhanh và chọn bộ cũ/mới; ảnh local trong data/ ignore, manifest ở outputs/fresh_demo_manifest.json.
 - Edge đạt10 ảnh/nhãn/Top-5 A/B/C, chuyển bộ,desktop/mobile,file mode và PDF; không lỗi JS.
+
+## 02/12/2026 — Test D
+- Test best.pt lan_18 (epoch 7) trên 10.000 ảnh, CPU FP32, 453,72 s: acc 84,96%, Top-5 97,87%, macro-F1 0,8498, AUC 0,9967, AP 0,9177, loss 0,6008.
+- Xếp hạng test: B 89,20% > D 84,96% > A 81,08% ≈ C 80,97%. Test D chạy sau khóa protocol, không dùng để chọn lại gì.
+- Đã cập nhật Final_Report, Experiment_Results, README, runs README. Presentation/notebook cập nhật riêng.
