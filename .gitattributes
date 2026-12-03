@@ -18,3 +18,6 @@ D_ban_giao/**/*.pt filter=lfs diff=lfs merge=lfs -text
 # Local Mac coursework runs 16-18; retain checkpoint artifacts in LFS.
 coursework_vit_classification/outputs/runs/lan_*_mac/best.pt filter=lfs diff=lfs merge=lfs -text
 coursework_vit_classification/outputs/runs/lan_*_mac/last.pt filter=lfs diff=lfs merge=lfs -text
+
+# Project datasets and pretrained model cache are stored in Git LFS.
+coursework_vit_classification/data/** filter=lfs diff=lfs merge=lfs -text
