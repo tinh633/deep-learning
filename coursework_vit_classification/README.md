@@ -28,7 +28,17 @@ ConvNeXt A/B đã có smoke batch16 đạt; D/GPU vẫn cần kiểm chứng, s�
 
 ## Chạy dữ liệu và EDA
 
-Từ thư mục gốc workspace, dùng môi trường Python có các thư viện trong requirements.txt:
+Nhánh `cousework` lưu CIFAR-100, RGB chunks và pretrained ViT trong Git LFS. Trên máy mới, clone và lấy đầy đủ file trước khi chạy:
+
+```bash
+git clone --branch cousework https://github.com/tinh633/deep-learning.git
+cd deep-learning
+git lfs install
+git lfs pull
+python -m pip install -r coursework_vit_classification/requirements.txt
+```
+
+`git lfs pull` tải nội dung thật thay cho pointer. Sau đó, từ thư mục gốc workspace, dùng môi trường Python đã cài requirements:
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -r coursework_vit_classification/requirements.txt
@@ -38,7 +48,7 @@ Từ thư mục gốc workspace, dùng môi trường Python có các thư việ
 
 Mở [HTML explorer](http://127.0.0.1:8000/coursework_vit_classification/visualization/explorer.html)
 trong Chrome/Edge hiện đại; có thể dùng Live Server từ workspace. Không mở bằng file://.
-Lần đầu cần mạng để tải archive chính thức; lần sau torchvision kiểm tra và dùng dữ liệu local.
+Archive CIFAR-100, bản giải nén, RGB chunks và pretrained ViT đã có trong `coursework_vit_classification/data/`; không cần tải lại nếu `git lfs pull` hoàn tất.
 Split được giữ nguyên; script từ chối seed/kích thước/phân bố không hợp lệ thay vì tự ghi đè.
 EDA xuất outputs/eda.json và RGB gzip trong data/CIFAR100_web/ để duyệt đủ 60.000 ảnh.
 outputs/projection.json chứa PCA toàn bộ dataset và t-SNE mẫu train cân bằng 5.000 ảnh.
@@ -46,7 +56,7 @@ Trong HTML, mục Không gian ảnh hỗ trợ chọn nhiều lớp, zoom/kéo v
 
 Xem [workflow dữ liệu](docs/design/Data_EDA.md) để biết thống kê và giới hạn.
 Pipeline tiếp theo: train → evaluate → demo; mã dùng chung ở src/.
-Dữ liệu đặt ở data/ và không commit. Kết quả chỉ sinh trong outputs/ khi chạy thực tế.
+Dữ liệu và pretrained weights được lưu qua Git LFS. Kết quả khác chỉ sinh trong outputs/ khi chạy thực tế.
 Đã có A final lan_14, B nhập ở lan_20–23, C còn lan_15 và lan_19 (smoke/pilot C ở C_ban_giao vì lan_16–18 nay là D); D pilot/final ở lan_16–18, val 85,38%.
 B final best val 89,70%; [mapping B](outputs/import_B_manifest.json), [mapping C](outputs/import_C_manifest.json).
 Gói C có test nguồn cũ; lượt test chung mới sau khóa A/B/C đã hoàn tất. Không tuning theo test.

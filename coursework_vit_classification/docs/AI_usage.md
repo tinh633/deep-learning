@@ -19,3 +19,9 @@ Lịch sử: [AI_usage_before_final_2026-11-28.md](AI_usage_before_final_2026-11
 
 - Làm rõ CIFAR-100, chọn10 IDs20–29 ngoài demo trước; tái dùng predictions thật, không gán là unseen test.
 - Bổ sung gallery/chọn bộ/nút mở nhanh, cập nhật manifest/report và5_report.py để tái sinh; Edge kiểm chứng nhãn/Top-5/ảnh/responsive/PDF đạt.
+
+## 03/12/2026 — Xuất bản dữ liệu qua Git LFS
+
+- Theo yêu cầu người dùng, xuất bản 11 file CIFAR-100/RGB/pretrained ViT (870 MB) qua Git LFS trên `cousework`, commit `a57070b`.
+- README hướng dẫn clone nhánh, `git lfs install`, `git lfs pull` và cài requirements để lấy đủ dữ liệu trước khi chạy.
+- Xác minh remote trỏ `a57070b`; không còn object LFS chờ push.

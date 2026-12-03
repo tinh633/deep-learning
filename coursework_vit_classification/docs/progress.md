@@ -24,7 +24,7 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 
 - Edge desktop1600/mobile390,23 slide, biểu đồ/PNG/filter/Top-5/12 ảnh occlusion, điều hướng, file/HTTP và in đạt; không JS error.
 - Không hạ memory guard, không train/tuning theo test. Thiếu D,1 seed,12 nhóm trùng và test C nguồn cũ được công bố.
-- Last published:4b5ee3b. Thay đổi chốt báo cáo hiện ở local, chưa commit/push.
+- Last published: a57070b (dataset, Git LFS setup and retrieval instructions).
 
 
 ## 02/12/2026 — Bổ sung Exp D (ViT-B/16 fine-tune toàn bộ)
@@ -54,3 +54,9 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 - Test best.pt lan_18 (epoch 7) trên 10.000 ảnh, CPU FP32, 453,72 s: acc 84,96%, Top-5 97,87%, macro-F1 0,8498, AUC 0,9967, AP 0,9177, loss 0,6008.
 - Xếp hạng test: B 89,20% > D 84,96% > A 81,08% ≈ C 80,97%. Test D chạy sau khóa protocol, không dùng để chọn lại gì.
 - Đã cập nhật Final_Report, Experiment_Results, README, runs README. Presentation/notebook cập nhật riêng.
+
+## 03/12/2026 — Xuất bản dữ liệu qua Git LFS
+
+- Đưa CIFAR-100 archive, bản giải nén, RGB chunks và pretrained ViT cache lên nhánh `cousework`; 11 file, 870 MB, commit `a57070b`.
+- `.gitattributes` theo dõi `coursework_vit_classification/data/**` bằng LFS; xác nhận upload 11/11 và remote ref `a57070b`.
+- README hướng dẫn clone nhánh, `git lfs install`, `git lfs pull` và cài requirements để lấy file thật trước khi chạy.
