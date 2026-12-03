@@ -31,14 +31,14 @@ ConvNeXt A/B đã có smoke batch16 đạt; D/GPU vẫn cần kiểm chứng, s�
 Nhánh `cousework` lưu CIFAR-100, RGB chunks và pretrained ViT trong Git LFS. Trên máy mới, clone và lấy đầy đủ file trước khi chạy:
 
 ```bash
+git lfs install --skip-smudge
 git clone --branch cousework https://github.com/tinh633/deep-learning.git
 cd deep-learning
-git lfs install
-git lfs pull
+git lfs pull --include="coursework_vit_classification/data/**"
 python -m pip install -r coursework_vit_classification/requirements.txt
 ```
 
-`git lfs pull` tải nội dung thật thay cho pointer. Sau đó, từ thư mục gốc workspace, dùng môi trường Python đã cài requirements:
+Lệnh pull tải dataset và weights cần cho workflow, không kéo toàn bộ checkpoint thí nghiệm. Nếu đã clone từ trước, chạy cùng lệnh `git lfs pull --include="coursework_vit_classification/data/**"`. Sau đó, từ thư mục gốc workspace, dùng môi trường Python đã cài requirements:
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -r coursework_vit_classification/requirements.txt
@@ -48,7 +48,7 @@ python -m pip install -r coursework_vit_classification/requirements.txt
 
 Mở [HTML explorer](http://127.0.0.1:8000/coursework_vit_classification/visualization/explorer.html)
 trong Chrome/Edge hiện đại; có thể dùng Live Server từ workspace. Không mở bằng file://.
-Archive CIFAR-100, bản giải nén, RGB chunks và pretrained ViT đã có trong `coursework_vit_classification/data/`; không cần tải lại nếu `git lfs pull` hoàn tất.
+Archive CIFAR-100, bản giải nén, RGB chunks và pretrained ViT đã có trong `coursework_vit_classification/data/`; không cần tải lại nếu lệnh pull có `--include` hoàn tất.
 Split được giữ nguyên; script từ chối seed/kích thước/phân bố không hợp lệ thay vì tự ghi đè.
 EDA xuất outputs/eda.json và RGB gzip trong data/CIFAR100_web/ để duyệt đủ 60.000 ảnh.
 outputs/projection.json chứa PCA toàn bộ dataset và t-SNE mẫu train cân bằng 5.000 ảnh.
