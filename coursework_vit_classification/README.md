@@ -28,7 +28,7 @@ ConvNeXt A/B đã có smoke batch16 đạt; D/GPU vẫn cần kiểm chứng, s�
 
 ## Chạy dữ liệu và EDA
 
-Nhánh `cousework` lưu CIFAR-100, RGB chunks và pretrained ViT trong Git LFS. Trên máy mới, clone và lấy đầy đủ file trước khi chạy:
+Nhánh `cousework` lưu CIFAR-100, RGB chunks và pretrained ViT trong Git LFS. Trên máy mới, clone và lấy các file cần để chạy workflow:
 
 ```bash
 git lfs install --skip-smudge

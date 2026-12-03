@@ -24,4 +24,5 @@ Lịch sử: [AI_usage_before_final_2026-11-28.md](AI_usage_before_final_2026-11
 
 - Theo yêu cầu người dùng, xuất bản 11 file CIFAR-100/RGB/pretrained ViT (870 MB) qua Git LFS trên `cousework`, commit `a57070b`.
 - README hướng dẫn clone nhánh ở chế độ skip-smudge, chỉ `git lfs pull --include="coursework_vit_classification/data/**"` và cài requirements; tránh tải tất cả checkpoint lớn.
+- README data-only pull đã push thêm tại `5992501` để bạn chạy workflow mà không cần tải các checkpoint thí nghiệm.
 - Xác minh remote trỏ `a57070b`; không còn object LFS chờ push.

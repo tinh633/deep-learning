@@ -24,7 +24,7 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 
 - Edge desktop1600/mobile390,23 slide, biểu đồ/PNG/filter/Top-5/12 ảnh occlusion, điều hướng, file/HTTP và in đạt; không JS error.
 - Không hạ memory guard, không train/tuning theo test. Thiếu D,1 seed,12 nhóm trùng và test C nguồn cũ được công bố.
-- Last published: a57070b (dataset, Git LFS setup and retrieval instructions).
+- Last published: 5992501 (data-only LFS pull guidance); dataset commit: a57070b.
 
 
 ## 02/12/2026 — Bổ sung Exp D (ViT-B/16 fine-tune toàn bộ)
@@ -59,4 +59,4 @@ Lịch sử: [progress_before_final_2026-11-28.md](progress_before_final_2026-11
 
 - Đưa CIFAR-100 archive, bản giải nén, RGB chunks và pretrained ViT cache lên nhánh `cousework`; 11 file, 870 MB, commit `a57070b`.
 - `.gitattributes` theo dõi `coursework_vit_classification/data/**` bằng LFS; xác nhận upload 11/11 và remote ref `a57070b`.
-- README hướng dẫn clone nhánh, `git lfs install`, `git lfs pull` và cài requirements để lấy file thật trước khi chạy.
+- README hướng dẫn clone skip-smudge, tải data chọn lọc và cài requirements; hướng dẫn tải chọn lọc cập nhật tại `5992501`.
